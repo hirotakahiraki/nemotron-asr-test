@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.6.0+cu118
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+Cython
+packaging
+# Install NeMo ASR from NVIDIA's main branch, matching the Nemotron 3.5 model card.
+git+https://github.com/NVIDIA/NeMo.git@main#egg=nemo_toolkit[asr]

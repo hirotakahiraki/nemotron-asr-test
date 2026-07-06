@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nemotron 3.5 ASR Realtime</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="top-nav">
+        <a href="/" aria-current="page">Realtime</a>
+        <a href="/offline">Offline</a>
+      </nav>
+      <section class="workspace">
+        <div class="upload-panel">
+          <header>
+            <h1>Realtime ASR</h1>
+            <p>動画の再生位置に合わせて、NeMo cache-aware streaming ASR を chunk 単位で進めます。</p>
+          </header>
+
+          <form id="realtime-form">
+            <label class="drop-zone" for="file-input">
+              <input id="file-input" name="file" type="file" accept="video/mp4,video/webm,video/quicktime,.m4v" required />
+              <span class="drop-title">動画ファイルを選択</span>
+              <span id="file-name" class="drop-meta">MP4 / MOV / WebM</span>
+            </label>
+
+            <video id="video-preview" class="video-preview" controls hidden></video>
+
+            <div class="controls">
+              <label>
+                <span>言語</span>
+                <select id="target-lang" name="target_lang">
+                  <option value="auto" selected>auto</option>
+                  <option value="ja-JP">ja-JP</option>
+                  <option value="en-US">en-US</option>
+                  <option value="ko-KR">ko-KR</option>
+                  <option value="zh-CN">zh-CN</option>
+                  <option value="es-ES">es-ES</option>
+                  <option value="fr-FR">fr-FR</option>
+                  <option value="de-DE">de-DE</option>
+                </select>
+              </label>
+
+              <label class="checkbox">
+                <input id="strip-tags" name="strip_lang_tags" type="checkbox" checked />
+                <span>言語タグを除去</span>
+              </label>
+            </div>
+
+            <button id="prepare-button" type="submit">リアルタイム準備</button>
+          </form>
+
+          <dl class="config">
+            <div><dt>Model</dt><dd>nvidia/nemotron-3.5-asr-streaming-0.6b</dd></div>
+            <div><dt>Chunk</dt><dd>[56, 13] / 1.12s</dd></div>
+            <div><dt>ASR</dt><dd id="progress">未準備</dd></div>
+          </dl>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-head">
+            <h2>Realtime Transcript</h2>
+            <span id="status">待機中</span>
+          </div>
+          <output id="result">動画を準備して再生すると、再生位置までの文字起こしがここに更新されます。</output>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/realtime.js"></script>
+  </body>
+</html>

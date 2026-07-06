@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nemotron 3.5 ASR Offline</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="top-nav">
+        <a href="/">Realtime</a>
+        <a href="/offline" aria-current="page">Offline</a>
+      </nav>
+      <section class="workspace">
+        <div class="upload-panel">
+          <header>
+            <h1>Offline ASR</h1>
+            <p>MP4 から音声を抽出し、最後まで一括で NeMo cache-aware streaming ASR を実行します。</p>
+          </header>
+
+          <form id="asr-form">
+            <label class="drop-zone" for="file-input">
+              <input id="file-input" name="file" type="file" accept="video/mp4,video/webm,video/quicktime,.m4v" required />
+              <span class="drop-title">動画ファイルを選択</span>
+              <span id="file-name" class="drop-meta">MP4 / MOV / WebM</span>
+            </label>
+
+            <video id="video-preview" class="video-preview" controls hidden></video>
+
+            <div class="controls">
+              <label>
+                <span>言語</span>
+                <select id="target-lang" name="target_lang">
+                  <option value="auto">auto</option>
+                  <option value="ja-JP" selected>ja-JP</option>
+                  <option value="en-US">en-US</option>
+                  <option value="ko-KR">ko-KR</option>
+                  <option value="zh-CN">zh-CN</option>
+                  <option value="es-ES">es-ES</option>
+                  <option value="fr-FR">fr-FR</option>
+                  <option value="de-DE">de-DE</option>
+                </select>
+              </label>
+
+              <label class="checkbox">
+                <input id="strip-tags" name="strip_lang_tags" type="checkbox" checked />
+                <span>言語タグを除去</span>
+              </label>
+            </div>
+
+            <button id="submit-button" type="submit">一括推論を実行</button>
+          </form>
+
+          <dl class="config">
+            <div><dt>Model</dt><dd>nvidia/nemotron-3.5-asr-streaming-0.6b</dd></div>
+            <div><dt>Chunk</dt><dd>[56, 13] / 1.12s</dd></div>
+          </dl>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-head">
+            <h2>推論結果</h2>
+            <span id="status">待機中</span>
+          </div>
+          <output id="result">ここに一括文字起こし結果が表示されます。</output>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
